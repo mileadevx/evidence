@@ -6,7 +6,7 @@ on:
 jobs:
   lint:
     name: Check project linting
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Disable autoclrf
         run: git config --global core.autocrlf false
