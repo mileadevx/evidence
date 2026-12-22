@@ -7,7 +7,7 @@ jobs:
   external-pr-action-approval:
     uses: ./.github/workflows/external-pr-action-approval.yml
   Tests-sources:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: external-pr-action-approval
     timeout-minutes: 20
 

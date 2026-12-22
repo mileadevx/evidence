@@ -7,7 +7,7 @@ on:
 jobs:
   run-tests:
     name: e2e/ubuntu-latest/node-20
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 60
     # Skip E2E on Version Packages PRs - they're just metadata changes
     if: github.event.pull_request.user.login != 'github-actions[bot]'

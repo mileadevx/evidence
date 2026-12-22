@@ -7,6 +7,6 @@ jobs:
   external-pr-action-approval:
     name: 'External PR Action Approval'
     environment: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository && 'Approval required to run action on external PR' || '' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - run: true
