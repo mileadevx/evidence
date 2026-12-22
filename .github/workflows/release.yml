@@ -11,7 +11,7 @@ jobs:
     # prevents this action from running on forks
     if: github.repository == 'evidence-dev/evidence'
     name: Release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       published: ${{ steps.changesets.outputs.published }}
       publishedPackages: ${{ steps.changesets.outputs.publishedPackages }}
@@ -41,7 +41,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
   trigger-e2e-smoke-tests:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: release
     if: (needs.release.outputs.published == true || needs.release.outputs.published == 'true')
     steps:
